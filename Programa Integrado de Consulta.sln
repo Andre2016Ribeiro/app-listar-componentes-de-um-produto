@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.8.34525.116
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11723.231 stable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "app acessorios a registrar", "app acessorios a registrar\app acessorios a registrar.csproj", "{A694CA09-491A-4732-A234-4C594E72E6EF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Programa Integrado de Consulta", "app acessorios a registrar\Programa Integrado de Consulta.csproj", "{A694CA09-491A-4732-A234-4C594E72E6EF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

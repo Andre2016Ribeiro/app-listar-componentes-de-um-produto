@@ -1,0 +1,39 @@
+[33mcommit 631063a05af3348be7cdda44f8f0db892f79ba37[m
+Author: Andre2016Ribeiro <117857569+Andre2016Ribeiro@users.noreply.github.com>
+Date:   Mon May 11 11:01:44 2026 +0100
+
+    descrição das capacidades principais do app
+    
+    Documenta as principais capacidades da aplicação desktop, incluindo gestão de dados SQL, listagem de componentes, automação web, e preenchimento automático de formulários.
+
+[33mcommit d92f80b9144aee2b3319c8c536b69010cc2f5afa[m
+Author: Andre2016Ribeiro <117857569+Andre2016Ribeiro@users.noreply.github.com>
+Date:   Tue Apr 21 16:31:58 2026 +0100
+
+    Set up CI with Azure Pipelines
+    
+    [skip ci]
+
+[33mcommit 7d0ebfa2abdaedd50b74c30100a83aaf8c49fd18[m
+Author: 22it18 <22it18@gmail.com>
+Date:   Tue Mar 10 12:07:04 2026 +0000
+
+    Insert link to see Drawing
+
+[33mcommit 30fe0aac2e2f4e7dc290d9342fe7e32e8b5853db[m
+Author: 22it18 <22it18@gmail.com>
+Date:   Tue Jul 8 12:12:19 2025 +0100
+
+    adição descrição
+
+[33mcommit 0e3cedddca1c7000a305b6285fff02a421d68000[m
+Author: 22it18 <22it18@gmail.com>
+Date:   Wed Jun 11 16:15:00 2025 +0100
+
+    update
+
+[33mcommit ed6dc3e4b8c8db27476e8a264c3f4ff68dac479f[m
+Author: 22it18 <22it18@gmail.com>
+Date:   Mon Apr 7 16:39:33 2025 +0100
+
+    Adicionar arquivos de projeto.
