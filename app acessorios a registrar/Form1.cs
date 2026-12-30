@@ -620,13 +620,16 @@ namespace app_acessorios_a_registrar
         {
             // Atribuir a string 'l' ao conteúdo (Text) do TextBox 'textBox2'
             if (textBox2.Text == "")
-            { textBox2.Text = textBox1.Text; }
-
+            { textBox2.Text = textBox1.Text;
+                if (textBox2.Text == "") 
+                { textBox2.Text = "52CNXAMPNZZ"; }
+            }
+            
 
 
             var s = textBox2.Text;
 
-            string sqlCommand = "SELECT a.artigo, a.Descricao AS Descrição,SUM(CASE WHEN ar.Armazem IN ('Z91','Z92','Z93','C00','E00','D00','SPE') THEN ar.StkActual ELSE 0 END) AS Stock_total,  SUM(CASE WHEN ar.Armazem = 'Z91' THEN ar.StkActual ELSE 0 END) AS Linha_1, SUM(CASE WHEN ar.Armazem = 'Z92' THEN ar.StkActual ELSE 0 END) AS Linha_2, SUM(CASE WHEN ar.Armazem = 'Z93' THEN ar.StkActual ELSE 0 END) AS Linha_3,SUM(CASE WHEN ar.Armazem = 'C00' THEN ar.StkActual ELSE 0 END) AS C00,  SUM(CASE WHEN ar.Armazem = 'D00' THEN ar.StkActual ELSE 0 END) AS ArmazemD, SUM(CASE WHEN ar.Armazem = 'E00' THEN ar.StkActual ELSE 0 END) AS ArmazemE,SUM(CASE WHEN ar.Armazem = 'SPE' THEN ar.StkActual ELSE 0 END) AS Armazem_Reservado FROM  Artigo a LEFT JOIN V_INV_ArtigoArmazemResumido ar ON ar.Artigo = a.Artigo  WHERE a.Artigo like '" + s + "' GROUP BY a.artigo, a.Descricao";
+            string sqlCommand = "SELECT a.artigo, a.Descricao AS Descrição,SUM(CASE WHEN ar.Armazem IN ('Z91','Z92','Z93','C00','E00','D00','SPE') THEN ar.StkActual ELSE 0 END) AS Stock_total,  SUM(CASE WHEN ar.Armazem = 'Z91' THEN ar.StkActual ELSE 0 END) AS Linha_1, SUM(CASE WHEN ar.Armazem = 'Z92' THEN ar.StkActual ELSE 0 END) AS Linha_2, SUM(CASE WHEN ar.Armazem = 'Z93' THEN ar.StkActual ELSE 0 END) AS Linha_3,SUM(CASE WHEN ar.Armazem = 'C00' THEN ar.StkActual ELSE 0 END) AS C00,  SUM(CASE WHEN ar.Armazem = 'D00' THEN ar.StkActual ELSE 0 END) AS ArmazemD, SUM(CASE WHEN ar.Armazem = 'E00' THEN ar.StkActual ELSE 0 END) AS ArmazemE,SUM(CASE WHEN ar.Armazem = 'SPE' THEN ar.StkActual ELSE 0 END) AS Armazem_Reservado,SUM(CASE WHEN ar.Armazem = 'ZP0' THEN ar.StkActual ELSE 0 END) AS Armazem_MP FROM  Artigo a LEFT JOIN V_INV_ArtigoArmazemResumido ar ON ar.Artigo = a.Artigo  WHERE a.Artigo like '" + s + "' GROUP BY a.artigo, a.Descricao";
             string connectionString = ConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString;
 
             SqlConnection ds = new SqlConnection(connectionString);
@@ -656,7 +659,7 @@ namespace app_acessorios_a_registrar
 
 
             
-            string sqlCommand1 = "SELECT CabecDoc.TipoDoc, CabecDoc.NumDoc,CabecDoc.Entidade, CabecDoc.nome, Artigo.Artigo, Artigo.Descricao,LinhasDoc.Quantidade,  year(CabecDoc.Data) AS 'ano', month(CabecDoc.Data) AS 'Més', day(CabecDoc.Data) AS Dia,   LinhasDoc.DataEntrega, CabecDoc.Data FROM PRIORTHPT.dbo.Artigo Artigo, PRIORTHPT.dbo.CabecDoc CabecDoc, PRIORTHPT.dbo.CabecDocStatus CabecDocStatus, PRIORTHPT.dbo.LinhasDoc LinhasDoc, PRIORTHPT.dbo.LinhasDocStatus LinhasDocStatus WHERE LinhasDocStatus.IdLinhasDoc = LinhasDoc.Id and LinhasDoc.IdCabecDoc = CabecDoc.Id AND LinhasDoc.Artigo = Artigo.Artigo AND CabecDocStatus.IdCabecDoc = CabecDoc.Id AND Artigo.Artigo Like '" + s + "' AND year(CabecDoc.Data)>= 2025 AND CabecDoc.TipoDoc In('VEU','VEE','VEO','VEG','VEX') AND CabecDocStatus.Anulado = 0 AND TratamentoDim<> '1'And LinhasDocStatus.fechado = 0 and LinhasDocStatus.EstadoTrans = 'P' ORDER BY LinhasDoc.DataEntrega desc";
+            string sqlCommand1 = "SELECT CabecDoc.TipoDoc, CabecDoc.NumDoc,CabecDoc.Entidade, CabecDoc.nome, Artigo.Artigo, Artigo.Descricao,(LinhasDoc.Quantidade-ISNULL((select QuantTrans from PRIORTHPT.dbo.LinhasDocTrans where LinhasDocTrans.IdLinhasDocOrigem = LinhasDoc.Id ),0)) as Quantidade,  year(CabecDoc.Data) AS 'ano', month(CabecDoc.Data) AS 'Més', day(CabecDoc.Data) AS Dia,   LinhasDoc.DataEntrega, CabecDoc.Data FROM PRIORTHPT.dbo.Artigo Artigo, PRIORTHPT.dbo.CabecDoc CabecDoc, PRIORTHPT.dbo.CabecDocStatus CabecDocStatus, PRIORTHPT.dbo.LinhasDoc LinhasDoc, PRIORTHPT.dbo.LinhasDocStatus LinhasDocStatus WHERE LinhasDocStatus.IdLinhasDoc = LinhasDoc.Id and LinhasDoc.IdCabecDoc = CabecDoc.Id AND LinhasDoc.Artigo = Artigo.Artigo AND CabecDocStatus.IdCabecDoc = CabecDoc.Id AND Artigo.Artigo Like '" + s + "' AND year(CabecDoc.Data)>= 2025 AND CabecDoc.TipoDoc In('VEU','VEE','VEO','VEG','VEX') AND CabecDocStatus.Anulado = 0 AND TratamentoDim<> '1'And LinhasDocStatus.fechado = 0 and LinhasDocStatus.EstadoTrans = 'P' ORDER BY LinhasDoc.DataEntrega desc";
             string connectionString1 = ConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString;
 
             SqlConnection ds1 = new SqlConnection(connectionString1);
@@ -763,44 +766,51 @@ namespace app_acessorios_a_registrar
             var s = textBox4.Text;
 
             string sqlCommand = @"WITH StockPorArtigo AS (
-    SELECT
-        Artigo,
+    SELECT 
+        Artigo, 
         SUM(StkActual) AS StkActual
     FROM PRIORTHPT.dbo.V_INV_ArtigoArmazemResumido
+    where Armazem IN ('Z91','Z92','Z93','C00','E00','D00','SPE','zp0')
     GROUP BY Artigo
 ),
-EncomendasPendentes AS(
-    SELECT
-        ld.Artigo,
+EncomendasPendentes AS (
+    SELECT 
+        ld.Artigo, 
         SUM(ld.Quantidade) AS Qtd_Pendente,
+        SUM(ldst.QuantTrans) AS Qtd_trans,
         SUM(ld.PrecoLiquido) AS Preco_Liquido
     FROM PRIORTHPT.dbo.LinhasDoc ld
-    INNER JOIN PRIORTHPT.dbo.LinhasDocStatus lds
+    INNER JOIN PRIORTHPT.dbo.LinhasDocStatus lds 
         ON lds.IdLinhasDoc = ld.Id
-    INNER JOIN PRIORTHPT.dbo.CabecDoc cd
+    INNER JOIN PRIORTHPT.dbo.CabecDoc cd 
         ON cd.Id = ld.IdCabecDoc
-    INNER JOIN PRIORTHPT.dbo.CabecDocStatus cds
+    INNER JOIN PRIORTHPT.dbo.CabecDocStatus cds 
         ON cds.IdCabecDoc = cd.Id
+        left JOIN PRIORTHPT.dbo.LinhasDocTrans ldst 
+        ON ldst.IdLinhasDocOrigem = ld.Id
     WHERE cd.Data >= '2026-01-01'
-      AND cd.TipoDoc IN('VEU', 'VEE', 'VEO', 'VEG', 'VEX')
+      AND cd.TipoDoc IN ('VEU', 'VEE', 'VEO', 'VEG', 'VEX')
       AND cds.Anulado = 0
       AND lds.Fechado = 0
       AND lds.EstadoTrans = 'P'
     GROUP BY ld.Artigo
 )
-SELECT
+SELECT 
     a.Artigo, 
     a.Descricao, 
-    ep.Qtd_Pendente,
+    (ep.Qtd_Pendente-ISNULL(ep.Qtd_trans, 0)) As Qtd_Pendent,
+    
     ISNULL(s.StkActual, 0) AS Stock,
-    (ISNULL(s.StkActual, 0) - ep.Qtd_Pendente) AS Qtd_Sobra,
+    (ISNULL(s.StkActual, 0) - (ep.Qtd_Pendente-ISNULL(ep.Qtd_trans, 0))) AS Qtd_Sobra, 
     ep.Preco_Liquido
 FROM PRIORTHPT.dbo.Artigo a
-INNER JOIN EncomendasPendentes ep
+INNER JOIN EncomendasPendentes ep 
     ON ep.Artigo = a.Artigo
-LEFT JOIN StockPorArtigo s
+LEFT JOIN StockPorArtigo s 
     ON s.Artigo = a.Artigo
-WHERE a.CDU_ArmSugProd LIKE '%" + s + @"'
+WHERE a.CDU_ArmSugProd LIKE '%"
+
++ s + @"'
   AND a.TratamentoDim<> '1'
 ORDER BY a.Artigo ASC;
             ";
@@ -820,7 +830,7 @@ ORDER BY a.Artigo ASC;
             if (d4.Rows.Count > 0)
             {
                 // Calcular os totais usando o método Compute da DataTable
-                decimal totalQtdPendente = Convert.ToDecimal(d4.Compute("SUM(Qtd_Pendente)", string.Empty));
+                decimal totalQtdPendente = Convert.ToDecimal(d4.Compute("SUM(Qtd_Pendent)", string.Empty));
                 decimal totalStock = Convert.ToDecimal(d4.Compute("SUM(Stock)", string.Empty));
                 decimal totalQtdSobra = Convert.ToDecimal(d4.Compute("SUM(Qtd_Sobra)", string.Empty));
                 decimal totalPrecoLiquido = Convert.ToDecimal(d4.Compute("SUM(Preco_Liquido)", string.Empty));
@@ -829,7 +839,7 @@ ORDER BY a.Artigo ASC;
                 DataRow rowTotal = d4.NewRow();
                 rowTotal["Artigo"] = "TOTAL";
                 rowTotal["Descricao"] = $"{d4.Rows.Count} artigos"; // Opcional: mostra o total de linhas
-                rowTotal["Qtd_Pendente"] = totalQtdPendente;
+                rowTotal["Qtd_Pendent"] = totalQtdPendente;
                 rowTotal["Stock"] = totalStock;
                 rowTotal["Qtd_Sobra"] = totalQtdSobra;
                 rowTotal["Preco_Liquido"] = totalPrecoLiquido;
